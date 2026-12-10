@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gestão Pública Completa</title>
+<meta name="claude:search" content="Landing page de uma plataforma web white label de gestão pública completa: gestão municipal e da saúde, com ERP e CRM para lojas e comércios da cidade. Detalha 10.008 requisitos em 135 módulos. Tem painel animado de demonstração, estúdio de marca para trocar cor e nome ao vivo, gráficos de requisitos por bloco e módulo, jornada do paciente animada e integrações SUS. Visual estilo SaaS moderno com gradientes suaves e microanimações.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: lançamento de produto SaaS de saúde pública, confiante e limpo, estilo Lovable
+   IDEA o próprio sistema, pintado com a marca de quem contrata: a página inteira troca de cor e nome ao vivo
+   PICTURE painel do sistema em funcionamento (fila Manchester, leitos, produção) inclinado sob o título
+   COLOUR branco puro, tinta #0b1020, cor de marca variável (padrão azul elétrico) + coral de apoio, verde só para "ok"
+   TYPE Inter Tight 800 nos títulos + Inter no texto
+   LAYOUT título centrado em cima, painel largo embaixo; no celular título, painel, botões */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#080b16);--bg2:light-dark(#f5f7fb,#0e1324);--card:light-dark(#ffffff,#121830);--ink:light-dark(#0b1020,#eef1fb);--mut:light-dark(#4f5872,#a3abc6);--line:light-dark(#e6e9f2,#232b47);--b:#2f5bff;--b2:#ff5a5f;--ok:#12b886;--bs:color-mix(in oklab,var(--b) 14%,var(--bg));--r:20px}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.025em;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.2vw,50px);font-weight:800}
+h3{font-size:20px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,7vw,110px) max(5vw,16px)}
+.lead{font-size:17px;color:var(--mut);max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:14px;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.btn.pri{background:var(--b);color:#fff;box-shadow:0 8px 24px -8px color-mix(in oklab,var(--b) 70%,transparent)}
+.btn.pri::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn.pri:hover::after{transform:translateX(120%)}
+.btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid color-mix(in oklab,var(--b) 55%,transparent);outline-offset:2px}
+.logo{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--b),var(--b2));color:#fff;font:800 15px "Inter Tight";flex:none;transition:background .5s}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in oklab,var(--bg) 78%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid color-mix(in oklab,var(--line) 70%,transparent)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px "Inter Tight";text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:22px;flex-wrap:wrap}
+nav .links a{text-decoration:none;color:var(--mut);font-weight:500;font-size:15px}
+nav .links a:hover{color:var(--ink)}
+nav .btn{min-height:40px;padding:0 16px;font-size:15px}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:clamp(48px,7vw,96px) max(5vw,16px) 0;text-align:center}
+.mesh{position:absolute;inset:-20% -10% auto;height:120%;pointer-events:none;z-index:0}
+.mesh i{position:absolute;border-radius:50%;opacity:.55;animation:drift 18s ease-in-out infinite alternate}
+.mesh i:nth-child(1){width:60vw;height:60vw;left:-10vw;top:0;background:radial-gradient(circle,color-mix(in oklab,var(--b) 60%,transparent),transparent 65%)}
+.mesh i:nth-child(2){width:50vw;height:50vw;right:-8vw;top:5%;background:radial-gradient(circle,color-mix(in oklab,var(--b2) 55%,transparent),transparent 65%);animation-delay:-6s}
+.mesh i:nth-child(3){width:40vw;height:40vw;left:30vw;top:30%;background:radial-gradient(circle,color-mix(in oklab,#ffd166 45%,transparent),transparent 65%);animation-delay:-11s}
+@keyframes drift{to{transform:translate(4vw,6vh) scale(1.12)}}
+.hero>*{position:relative;z-index:1}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:99px;background:color-mix(in oklab,var(--card) 80%,transparent);border:1px solid var(--line);font-size:14px;font-weight:500;color:var(--mut)}
+.pill b{background:var(--b);color:#fff;border-radius:99px;padding:2px 10px;font-weight:600}
+.hero h1{font-size:clamp(40px,6.6vw,84px);font-weight:800;margin:22px auto 20px;max-width:15ch}
+.grad{background:linear-gradient(90deg,var(--b),var(--b2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin:0 auto 30px;font-size:clamp(17px,1.6vw,20px)}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.stage{perspective:1600px;margin:56px auto 0;max-width:1180px}
+/* mockup */
+.app{transform:rotateX(14deg);transform-origin:50% 0;transition:transform .9s cubic-bezier(.2,.8,.2,1);border-radius:18px 18px 0 0;border:1px solid var(--line);border-bottom:0;background:var(--card);box-shadow:0 -10px 80px -20px color-mix(in oklab,var(--b) 45%,transparent);overflow:hidden;text-align:left}
+.stage:hover .app,.app.flat{transform:rotateX(0)}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.bar i+i{background:#febc2e}.bar i+i+i{background:#28c840}
+.url{margin-left:12px;flex:1;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:3px 12px;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shell{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:440px}
+.side{border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:3px;background:var(--bg2)}
+.side .brand{font-size:15px;margin:0 0 14px 4px}
+.side .logo{width:28px;height:28px;font-size:12px;border-radius:8px}
+.main{padding:18px;display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr));align-content:start}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}
+.kpi small{display:block;font-size:13px;color:var(--mut)}
+.kpi strong{font:700 26px "Inter Tight";letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi em{font-style:normal;font-size:13px;font-weight:600;color:var(--ok);margin-left:6px}
+.panel{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}
+.panel h4{margin:0 0 10px;font:600 14px Inter;display:flex;justify-content:space-between;gap:8px}
+.panel h4 span{color:var(--mut);font-weight:500}
+.p2{grid-column:span 2}
+.spark{position:relative;height:150px}
+.spark svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.q{display:grid;gap:7px}
+.q div{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px;padding:6px 8px;border-radius:9px;background:var(--bg2)}
+.q div:first-child{animation:slidein .6s both}
+.q div i{width:12px;height:12px;border-radius:4px}
+.q div b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q div time{color:var(--mut);font-variant-numeric:tabular-nums}
+@keyframes slidein{from{opacity:0;transform:translateY(-8px)}}
+.beds{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+.beds i{aspect-ratio:1;border-radius:5px;background:var(--bs);transition:background .6s}
+.beds i.o{background:var(--b)}.beds i.h{background:#ffd166}.beds i.x{background:var(--b2)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--mut)}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:9px;height:9px;border-radius:3px}
+.note{font-size:13px;color:var(--mut);text-align:center;padding:14px 0 0}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.stats div{background:var(--card);padding:26px 24px}
+.stats strong{display:block;font:800 clamp(36px,4.4vw,54px) "Inter Tight";letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.stats span{color:var(--mut);font-size:15px}
+/* marquee */
+.marq{overflow:hidden;padding:26px 0;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marq .t{display:flex;gap:12px;width:max-content;animation:mq 70s linear infinite}
+.marq:hover .t{animation-play-state:paused}
+.marq span{white-space:nowrap;padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:14.5px;font-weight:500}
+.marq span b{color:var(--b);font-weight:700;margin-left:6px;font-variant-numeric:tabular-nums}
+@keyframes mq{to{transform:translateX(-50%)}}
+.head{display:grid;gap:16px;margin-bottom:40px;max-width:760px}
+.tabs{display:inline-flex;gap:4px;padding:5px;margin-top:44px;border-radius:16px;background:color-mix(in oklab,var(--card) 85%,transparent);border:1px solid var(--line);flex-wrap:wrap;justify-content:center;max-width:100%}
+.tabs button{all:unset;cursor:pointer;padding:0 18px;min-height:40px;display:inline-flex;align-items:center;border-radius:12px;font:600 15px Inter,sans-serif;color:var(--mut);transition:background .25s,color .25s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--b);color:#fff;box-shadow:0 6px 16px -6px color-mix(in oklab,var(--b) 70%,transparent)}
+.tabs button:focus-visible{outline:3px solid color-mix(in oklab,var(--b) 55%,transparent)}
+.stage{margin-top:24px}
+.nav2{margin-left:auto;display:flex;gap:6px}
+.nav2 button{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.nav2 button:hover{background:var(--bs);color:var(--b)}
+.slides{display:flex;align-items:flex-start;transition:height .5s cubic-bezier(.2,.8,.2,1);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.slides::-webkit-scrollbar{display:none}
+.slides>.shell{flex:0 0 100%;scroll-snap-align:start;min-width:0}
+.side>span{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:9px;font-size:14px;color:var(--mut)}
+.side>span.on{background:var(--bs);color:var(--b);font-weight:600}
+.side>span::before{content:"";width:8px;height:8px;border-radius:3px;background:currentColor;opacity:.5}
+.p4{grid-column:span 4}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.dots i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:width .35s,background .35s}
+.dots i.on{width:26px;background:var(--b)}
+.tops{display:grid;gap:8px}
+.tp{display:grid;grid-template-columns:1fr auto;font-size:13px;gap:2px 8px}
+.tp i{grid-column:1/-1;height:7px;border-radius:4px;background:var(--b);transition:width .8s}
+.tp b{font-variant-numeric:tabular-nums}
+.kb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.col{background:var(--bg2);border-radius:12px;padding:8px;display:grid;gap:6px;align-content:start;min-height:120px}
+.col h5{margin:0 0 2px;font:600 12.5px Inter;color:var(--mut);display:flex;justify-content:space-between}
+.col h5 span{background:var(--card);border-radius:99px;padding:0 7px}
+.dl{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:6px 8px;display:grid;font-size:12.5px;box-shadow:0 4px 10px -8px rgba(0,0,0,.3)}
+.dl b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dl small{color:var(--mut)}
+.dl.won{border-color:color-mix(in oklab,#12b886 60%,var(--line))}.dl.won small{color:#12b886;font-weight:600}
+.dl.mv{animation:pop .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{transform:translateX(-30px) scale(.9);opacity:0}}
+.cmp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cmp small{display:block;font-size:12px;color:var(--mut)}.cmp b{font:700 18px "Inter Tight";white-space:nowrap}
+.meter{height:8px;border-radius:4px;background:var(--bs);margin-top:12px;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--b),var(--b2))}
+.cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;height:150px;align-items:end}
+.cols div{display:grid;grid-template-rows:1fr auto;height:100%;gap:4px;text-align:center;font-size:11.5px;color:var(--mut)}
+.cols i{align-self:end;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,var(--b),color-mix(in oklab,var(--b) 55%,transparent))}
+.cols div:last-child i{background:var(--b2)}
+.heat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.heat span{position:relative;display:block;padding:6px 8px;border-radius:8px;font-size:12.5px;overflow:hidden;background:var(--bg2)}
+.heat i{position:absolute;inset:0;background:var(--b);opacity:.4;transition:opacity 1.2s}
+.heat span{isolation:isolate}.heat i{z-index:-1}
+@media(max-width:980px){.p4{grid-column:span 2}.kb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.cmp{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs button{padding:0 12px;font-size:14px}}
+/* plataforma */
+.pil{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;gap:16px;align-content:start;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.pc::before{content:"";position:absolute;inset:0 0 auto;height:120px;background:linear-gradient(180deg,color-mix(in oklab,var(--c) 14%,transparent),transparent);pointer-events:none}
+.pc:hover{transform:translateY(-6px);box-shadow:0 24px 50px -28px color-mix(in oklab,var(--c) 80%,transparent)}
+.ph{display:flex;gap:14px;align-items:center;position:relative}
+.ph svg{width:46px;height:46px;padding:11px;border-radius:14px;background:var(--c);stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;transition:background .5s}
+.ph p{color:var(--mut);font-size:14px}
+.pc ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14.5px}
+.pc li{display:flex;gap:9px}.pc li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--c);margin-top:8px}
+.mv{height:96px;border-radius:14px;background:var(--bg2);padding:12px;display:flex;align-items:flex-end;gap:8px;position:relative}
+.mb{flex:1;height:var(--h);border-radius:6px 6px 3px 3px;background:var(--c);transform-origin:bottom;animation:grow 2.8s ease-in-out infinite alternate}
+.mb:nth-child(2n){animation-delay:-.9s}.mb:nth-child(3n){animation-delay:-1.7s}
+@keyframes grow{from{transform:scaleY(.72)}}
+.mvp{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;font-size:13.5px;color:var(--mut)}
+.mvp b{color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.erp{position:absolute;inset:12px 12px 30px;width:calc(100% - 24px);height:calc(100% - 42px);overflow:visible}
+.erp path{fill:none;stroke:var(--c);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:400;animation:dash 4s ease-in-out infinite}
+@keyframes dash{0%{stroke-dashoffset:400}50%,100%{stroke-dashoffset:0}}
+.cap{font-size:13px;color:var(--mut)}.cap b{color:#12b886}
+.fun{flex-direction:column;align-items:stretch;justify-content:center;gap:4px;padding:10px 12px}
+.fun i{font-style:normal;display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;color:#fff;background:var(--c);border-radius:6px;padding:1px 8px;width:var(--w);margin:0 auto;white-space:nowrap;gap:8px;animation:pulse 3s ease-in-out infinite}
+.fun i:nth-child(2){animation-delay:.3s;opacity:.85}.fun i:nth-child(3){animation-delay:.6s;opacity:.72}.fun i:nth-child(4){animation-delay:.9s;opacity:.6;min-width:120px}
+@keyframes pulse{50%{transform:scaleX(1.04)}}
+/* white label */
+.wl{background:var(--bg2)}
+.wlg{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:stretch}
+.ctrl{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:grid;gap:20px;align-content:start}
+.ctrl label{font-weight:600;font-size:15px;display:block;margin-bottom:8px}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:44px;height:44px;border-radius:14px;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.sw button:hover{transform:scale(1.08)}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.ctrl input[type=text]{width:100%;font:16px Inter;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.ctrl input[type=color]{width:56px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;cursor:pointer}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.chk{display:grid;gap:10px;margin:0;padding:0;list-style:none;font-size:15px}
+.chk li{display:flex;gap:10px;align-items:flex-start}
+.chk li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:7px;background:var(--b) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%;transition:background-color .5s}
+.prev{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:20px;align-items:end}
+.dev{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 30px 60px -30px color-mix(in oklab,var(--b) 50%,transparent);transition:box-shadow .5s}
+.dev .top{background:linear-gradient(120deg,var(--b),color-mix(in oklab,var(--b) 60%,var(--b2)));color:#fff;padding:18px 20px;display:flex;align-items:center;gap:12px;transition:background .5s}
+.dev .top .logo{background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.dev .top b{font:700 18px "Inter Tight"}
+.dev .top small{display:block;opacity:.85;font-size:13px}
+.dev .bd{padding:18px 20px;display:grid;gap:12px}
+.tile{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.tile b{color:var(--b);font-variant-numeric:tabular-nums}
+.tag{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--bs);color:var(--b);white-space:nowrap}
+.phone{border:9px solid #0b1020;border-radius:34px;overflow:hidden;background:var(--card);box-shadow:0 30px 60px -25px rgba(0,0,0,.45)}
+.phone .top{padding:22px 14px 14px}
+.phone .bd{padding:12px;gap:8px}
+.phone .tile{padding:10px;font-size:13px}
+.big{background:var(--b);color:#fff;border-radius:12px;padding:12px;font-weight:600;text-align:center;font-size:14px;transition:background .5s}
+.pvw{display:grid;gap:16px;align-content:start}
+.tabs2{margin:0;justify-self:start}
+.prev[hidden]{display:none}
+.prev{animation:fadeup .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes fadeup{from{opacity:0;transform:translateY(10px)}}
+.tag.ok{background:color-mix(in oklab,#12b886 16%,var(--bg));color:#0b8a63}
+.phone .tile{flex-wrap:wrap;row-gap:4px}
+.phone .tag{font-size:12px;padding:2px 8px}
+/* gestão */
+.gg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.donut{position:relative;max-width:320px;margin:4px auto 18px;aspect-ratio:1}
+.donut svg{width:100%;height:100%;transform:rotate(-90deg)}
+.donut circle{transition:stroke-width .25s,opacity .25s;cursor:pointer}
+.donut .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.donut .c strong{font:800 clamp(34px,4vw,46px) "Inter Tight";letter-spacing:-.03em;line-height:1}
+.donut .c span{color:var(--mut);font-size:14px}
+.blk{display:grid;gap:6px}
+.blk button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:14px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;cursor:pointer;font-size:15px;min-height:44px;transition:background .2s}
+.blk button:hover,.blk button[aria-pressed=true]{background:var(--bg2)}
+.blk button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--line)}
+.blk i{width:14px;height:14px;border-radius:5px}
+.blk b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.blk small{color:var(--mut);font-variant-numeric:tabular-nums;width:3.4em;text-align:right}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.tools input{flex:1 1 220px;font:16px Inter;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.tools span{color:var(--mut);font-size:14px;white-space:nowrap}
+.bars{max-height:560px;overflow:auto;display:grid;gap:4px;padding-right:6px;align-content:start}
+.br{display:grid;grid-template-columns:minmax(0,1fr) 3.4em;gap:12px;align-items:center;font-size:14px;padding:3px 0}
+.br .l{position:relative;padding:7px 10px;border-radius:9px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.br .l i{position:absolute;inset:0 auto 0 0;border-radius:9px;opacity:.18;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.br .l span{position:relative}
+.br b{text-align:right;font-variant-numeric:tabular-nums}
+.empty{color:var(--mut);padding:24px;text-align:center}
+.types{margin-top:28px}
+.stk{display:flex;height:46px;border-radius:14px;overflow:hidden;gap:3px}
+.stk div{display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1);white-space:nowrap;overflow:hidden}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px 20px;margin-top:16px;font-size:14.5px}
+.tl span{display:flex;gap:10px;align-items:center}.tl i{width:12px;height:12px;border-radius:4px;flex:none}.tl b{margin-left:auto;font-variant-numeric:tabular-nums}
+/* jornada */
+.jr{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:10px}
+.jr::before{content:"";position:absolute;left:4%;right:4%;top:34px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--b),var(--b2))}
+.tok{position:absolute;top:24px;left:4%;width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid var(--b);box-shadow:0 0 0 8px color-mix(in oklab,var(--b) 20%,transparent);animation:walk 9s ease-in-out infinite}
+@keyframes walk{0%,8%{left:4%}20%,25%{left:calc(4% + 18.4%)}37%,42%{left:calc(4% + 36.8%)}54%,59%{left:calc(4% + 55.2%)}71%,76%{left:calc(4% + 73.6%)}88%,100%{left:calc(96% - 24px)}}
+.st{position:relative;text-align:center;display:grid;gap:8px;justify-items:center}
+.st .n{width:72px;height:72px;border-radius:22px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 10px 30px -15px rgba(0,0,0,.25)}
+.st svg{width:30px;height:30px;stroke:var(--b);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.st b{font:700 16px "Inter Tight"}
+.st p{font-size:14px;color:var(--mut)}
+.mch{display:flex;gap:3px;justify-content:center}.mch i{width:14px;height:6px;border-radius:3px}
+/* integrações */
+.ig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.ig div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:6px;transition:transform .25s,border-color .25s}
+.ig div:hover{transform:translateY(-4px);border-color:color-mix(in oklab,var(--b) 50%,var(--line))}
+.ig b{font:700 17px "Inter Tight"}
+.ig p{font-size:14.5px;color:var(--mut)}
+/* poc */
+.poc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.ring{display:grid;grid-template-columns:120px minmax(0,1fr);gap:22px;align-items:center}
+.ring svg{width:120px;height:120px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12}
+.ring .v{stroke:var(--b);stroke-linecap:round;stroke-dasharray:0 400;transition:stroke-dasharray 1.6s cubic-bezier(.2,.8,.2,1)}
+.ring strong{font:800 40px "Inter Tight";letter-spacing:-.03em;display:block;line-height:1;margin-bottom:6px}
+.dm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.15fr);gap:16px}
+.dmc{display:grid;gap:14px;align-content:start;transition:transform .3s}
+.dmc:hover{transform:translateY(-5px)}
+.dmc p{color:var(--mut);font-size:15.5px}
+.dmc .ph{gap:12px}
+.chk2 h3{margin-bottom:12px}
+.chk2 ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14.5px}
+.chk2 li{display:flex;gap:10px;align-items:center}
+.chk2 li::before{content:"";flex:none;width:20px;height:20px;border-radius:7px;border:2px solid var(--line);transition:background .4s,border-color .4s}
+.chk2 li.ok::before{border-color:var(--b);background:var(--b) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%}
+@media(max-width:1100px){.dm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.dm{grid-template-columns:minmax(0,1fr)}}
+/* cta */
+.cta{position:relative;overflow:hidden;border-radius:28px;padding:clamp(36px,6vw,80px);background:linear-gradient(130deg,var(--b),color-mix(in oklab,var(--b) 45%,var(--b2)));color:#fff;text-align:center;transition:background .5s}
+.cta h2{max-width:18ch;margin:0 auto 16px}
+.cta p{max-width:56ch;margin:0 auto 28px;opacity:.9;font-size:17px}
+.cta .btn.pri{background:#fff;color:#0b1020}
+.cta .btn.sec{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+footer{border-top:1px solid var(--line);padding:36px max(5vw,16px);color:var(--mut);font-size:14.5px}
+footer .wrap{display:flex;gap:20px 40px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+@media(max-width:980px){.gg,.wlg{grid-template-columns:minmax(0,1fr)}.main{grid-template-columns:repeat(2,minmax(0,1fr))}.p2{grid-column:span 2}}
+@media(max-width:760px){nav .links{display:none}.shell{grid-template-columns:minmax(0,1fr)}.side{display:none}.prev{grid-template-columns:minmax(0,1fr)}.phone{max-width:240px;margin:0 auto}.jr{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.jr::before,.tok{display:none}.app{transform:none}}
+@media(max-width:480px){.main{gap:10px;padding:12px}.panel{grid-column:span 2}.kpi{padding:10px}.kpi strong{font-size:21px}.kpi em{display:none}.pill{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.app{transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#topo"><span class="logo" data-mono>TH</span><span data-name data-suf="">Thotia</span></a>
+  <div class="links"><a href="#plataforma">Plataforma</a><a href="#white-label">White label</a><a href="#gestao">Gestão completa</a><a href="#jornada">Jornada</a><a href="#integracoes">Integrações</a><a href="#demonstracao">Demonstração</a></div>
+  <a class="btn pri" href="#contato">Agendar demonstração</a>
+</div></nav>
+
+<header class="hero" id="topo">
+  <div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
+  <span class="pill"><b>Novo</b> Termo de Referência com 10.008 requisitos especificados</span>
+  <h1>Toda a gestão da cidade. <span class="grad">Com a sua marca.</span></h1>
+  <p class="lead">Gestão pública e da saúde com ERP e CRM para as lojas e comércios da cidade, numa única plataforma 100% web e white label, com o nome, as cores e o domínio da sua prefeitura ou empresa.</p>
+  <div class="ctas"><a class="btn pri" href="#white-label">Testar a minha marca agora</a><a class="btn sec" href="#plataforma">Conhecer a plataforma</a></div>
+  <div class="tabs" role="tablist" aria-label="Módulos em destaque">
+    <button type="button" role="tab" data-go="0" aria-selected="true">Gestão pública</button>
+    <button type="button" role="tab" data-go="1" aria-selected="false">Saúde</button>
+    <button type="button" role="tab" data-go="2" aria-selected="false">ERP</button>
+    <button type="button" role="tab" data-go="3" aria-selected="false">CRM</button>
+  </div>
+  <div class="stage">
+    <div class="app" id="app">
+      <div class="bar"><i></i><i></i><i></i><span class="url" data-url>gestao.thotiacorp.gov.br/painel</span>
+        <span class="nav2"><button type="button" id="prv" aria-label="Painel anterior">&#8249;</button><button type="button" id="nxt" aria-label="Próximo painel">&#8250;</button></span></div>
+      <div class="slides" id="slides">
+        <!-- Gestão pública -->
+        <div class="shell" data-path="prefeitura" aria-label="Painel de gestão pública">
+          <div class="side">
+            <div class="brand"><span class="logo" data-mono>TG</span><span data-name data-suf="Gestão">Thotia Gestão</span></div>
+            <span class="on">Painel da prefeitura</span><span>Comércio local</span><span>Alvarás e licenças</span><span>Vigilância sanitária</span><span>Denúncias</span><span>Frota e transporte</span><span>Casa de apoio</span><span>PPI</span><span>Auditoria</span>
+          </div>
+          <div class="main">
+            <div class="kpi"><small>Empresas ativas</small><strong>3.412</strong><em>+4%</em></div>
+            <div class="kpi"><small>Alvarás emitidos</small><strong id="g2">1.208</strong></div>
+            <div class="kpi"><small>Licenças a vencer</small><strong>37</strong></div>
+            <div class="kpi"><small>Denúncias resolvidas</small><strong>94%</strong></div>
+            <div class="panel p2"><h4>Novas empresas por mês <span>2026</span></h4><div class="cols" id="cols"></div></div>
+            <div class="panel"><h4>Fila de licenciamento <span>sanitário</span></h4><div class="q" id="lic"></div></div>
+            <div class="panel"><h4>Comércio por bairro <span>empresas</span></h4><div class="heat" id="heat"></div></div>
+          </div>
+        </div>
+        <!-- Saúde -->
+        <div class="shell" data-path="saude" aria-label="Painel de saúde">
+          <div class="side">
+            <div class="brand"><span class="logo" data-mono>TS</span><span data-name data-suf="Saúde">Thotia Saúde</span></div>
+            <span class="on">Painel da unidade</span><span>Recepção e agenda</span><span>Centro de triagem</span><span>Consultório</span><span>Farmácia</span><span>Internação e leitos</span><span>Vacinação</span><span>Faturamento SUS</span><span>Vigilância</span>
+          </div>
+          <div class="main">
+            <div class="kpi"><small>Atendimentos hoje</small><strong id="k1">1.284</strong><em>+8%</em></div>
+            <div class="kpi"><small>Na fila da triagem</small><strong id="k2">37</strong></div>
+            <div class="kpi"><small>Ocupação de leitos</small><strong id="k3">82%</strong></div>
+            <div class="kpi"><small>Produção BPA no mês</small><strong>19.6 mil</strong><em>+12%</em></div>
+            <div class="panel p2"><h4>Atendimentos por hora <span>ao vivo</span></h4><div class="spark"><svg class="sp" data-k="sau" aria-label="Linha de atendimentos por hora"></svg></div></div>
+            <div class="panel"><h4>Classificação de risco <span>Manchester</span></h4><div class="q" id="queue"></div></div>
+            <div class="panel"><h4>Mapa de leitos <span>Ala B</span></h4><div class="beds" id="beds"></div>
+              <div class="legend"><span><i style="background:var(--b)"></i>Ocupado</span><span><i style="background:#ffd166"></i>Higienização</span><span><i style="background:var(--b2)"></i>Isolamento</span></div></div>
+          </div>
+        </div>
+        <!-- ERP -->
+        <div class="shell" data-path="erp" aria-label="Painel ERP">
+          <div class="side">
+            <div class="brand"><span class="logo" data-mono>TE</span><span data-name data-suf="ERP">Thotia ERP</span></div>
+            <span class="on">Painel de vendas</span><span>Frente de caixa (PDV)</span><span>Pedidos</span><span>Estoque</span><span>Compras</span><span>Notas fiscais</span><span>Financeiro</span><span>Loja virtual</span><span>Relatórios</span>
+          </div>
+          <div class="main">
+            <div class="kpi"><small>Vendas hoje</small><strong id="e1">R$ 48.390</strong><em>+11%</em></div>
+            <div class="kpi"><small>Ticket médio</small><strong>R$ 87,40</strong></div>
+            <div class="kpi"><small>NFC-e emitidas</small><strong id="e3">553</strong></div>
+            <div class="kpi"><small>A receber em 7 dias</small><strong>R$ 126 mil</strong><em>+6%</em></div>
+            <div class="panel p2"><h4>Faturamento por hora <span>todas as lojas</span></h4><div class="spark"><svg class="sp" data-k="erp" aria-label="Linha de faturamento por hora"></svg></div></div>
+            <div class="panel"><h4>Últimas vendas <span>PDV</span></h4><div class="q" id="sales"></div></div>
+            <div class="panel"><h4>Mais vendidos <span>hoje</span></h4><div class="tops" id="tops"></div></div>
+          </div>
+        </div>
+        <!-- CRM -->
+        <div class="shell" data-path="crm" aria-label="Painel CRM">
+          <div class="side">
+            <div class="brand"><span class="logo" data-mono>TC</span><span data-name data-suf="CRM">Thotia CRM</span></div>
+            <span class="on">Funil de vendas</span><span>Leads</span><span>Clientes 360°</span><span>Atividades</span><span>Campanhas</span><span>WhatsApp</span><span>Fidelidade e cashback</span><span>Pós-venda e NPS</span><span>Relatórios</span>
+          </div>
+          <div class="main">
+            <div class="kpi"><small>Leads no mês</small><strong id="c1">2.140</strong><em>+18%</em></div>
+            <div class="kpi"><small>Conversão</small><strong>29,9%</strong></div>
+            <div class="kpi"><small>Receita prevista</small><strong>R$ 312 mil</strong></div>
+            <div class="kpi"><small>NPS</small><strong>74</strong><em>+5</em></div>
+            <div class="panel p4"><h4>Funil de vendas <span>arraste entre etapas</span></h4><div class="kb" id="kb"></div></div>
+            <div class="panel p2"><h4>Campanha de fim de ano <span>WhatsApp</span></h4>
+              <div class="cmp"><div><small>Enviadas</small><b>4.820</b></div><div><small>Lidas</small><b>3.911</b></div><div><small>Respostas</small><b>862</b></div><div><small>Vendas</small><b>R$ 41 mil</b></div></div>
+              <div class="meter"><i style="width:81%"></i></div></div>
+            <div class="panel p2"><h4>Próximas atividades <span>hoje</span></h4><div class="q" id="acts"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+  <p class="note">Painéis ilustrativos com dados de exemplo. Eles passam sozinhos a cada 7 segundos; use as abas, as setas ou arraste para o lado.</p>
+</header>
+
+<section class="band" style="padding-top:48px;padding-bottom:0"><div class="wrap">
+  <div class="stats">
+    <div><strong data-count="10008">10.008</strong><span>requisitos especificados item a item</span></div>
+    <div><strong data-count="135">135</strong><span>módulos e submódulos especificados</span></div>
+    <div><strong data-count="378">378</strong><span>páginas no Anexo I do Termo de Referência</span></div>
+    <div><strong data-count="22">22</strong><span>integrações e padrões de interoperabilidade</span></div>
+  </div>
+</div></section>
+<div class="marq" aria-label="Módulos da plataforma"><div class="t" id="marq"></div></div>
+
+<section class="band" id="plataforma"><div class="wrap">
+  <div class="head"><h2>Uma plataforma para a cidade inteira: prefeitura, saúde e comércio.</h2>
+  <p class="lead">A mesma base, o mesmo login e a mesma marca atendem a administração municipal, a secretaria de saúde e as lojas e comércios locais, cada um com os dados isolados.</p></div>
+  <div class="pil">
+    <article class="pc" style="--c:#8b5cf6"><div class="ph"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg><div><h3>Gestão pública</h3><p>Prefeitura e secretarias</p></div></div>
+      <div class="mv mvp"><span>Alvarás emitidos</span><b>1.208</b><span>Denúncias atendidas</span><b>94%</b><span>Veículos na frota</span><b>63</b></div>
+      <ul><li>Licenciamento e vigilância sanitária</li><li>Portal público de denúncias</li><li>Frota, transporte e casa de apoio</li><li>PPI, e-mail institucional e auditoria por pessoa</li></ul></article>
+    <article class="pc" style="--c:var(--b)"><div class="ph"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg><div><h3>Saúde</h3><p>Do posto ao hospital</p></div></div>
+      <div class="mv"><div class="mb" style="--h:46%"></div><div class="mb" style="--h:72%"></div><div class="mb" style="--h:58%"></div><div class="mb" style="--h:88%"></div><div class="mb" style="--h:64%"></div><div class="mb" style="--h:96%"></div></div>
+      <ul><li>Prontuário único, triagem e consultório</li><li>Internação, UTI e centro cirúrgico</li><li>Farmácia, estoque e vacinação</li><li>Faturamento SUS, RNDS e SIGAF</li></ul></article>
+    <article class="pc" style="--c:#f59e0b"><div class="ph"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v8h14v-8"/></svg><div><h3>ERP para o comércio</h3><p>Lojas, farmácias e serviços</p></div></div>
+      <div class="mv"><svg class="erp" viewBox="0 0 200 70" preserveAspectRatio="none"><path pathLength="400" d="M0 60 L25 52 L50 55 L75 40 L100 44 L125 28 L150 31 L175 16 L200 8" /></svg><span class="cap">Vendas no mês <b>+18%</b></span></div>
+      <ul><li>Estoque, compras, fornecedores e financeiro</li><li>Vendas, carrinho e pagamentos</li><li>PDV, orçamentos, NF-e, NFC-e e NFS-e</li><li>E-commerce e vitrine na sua marca</li></ul></article>
+    <article class="pc" style="--c:#12b886"><div class="ph"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg><div><h3>CRM</h3><p>Clientes e fidelização</p></div></div>
+      <div class="mv fun"><i style="--w:100%">Leads <b>2.140</b></i><i style="--w:74%">Contatos <b>1.580</b></i><i style="--w:48%">Propostas <b>1.020</b></i><i style="--w:30%">Clientes <b>640</b></i></div>
+      <ul><li>Cadastro de clientes e vínculos</li><li>Leads, funil e histórico de contato</li><li>Notificações, convites e e-mail</li><li>Pesquisa de satisfação e comunidade</li></ul></article>
+  </div>
+  <p class="note" style="text-align:left">Os números nos cartões são exemplos ilustrativos.</p>
+</div></section>
+
+<section class="band wl" id="white-label"><div class="wrap">
+  <div class="head"><h2>White label de verdade: a plataforma é sua desde o primeiro login.</h2>
+  <p class="lead">Escolha uma cor e digite o nome da sua marca. Cada módulo ganha o próprio nome (Gestão, Saúde, ERP, CRM, Comércio) e a página inteira, os painéis e os aplicativos mudam na hora, como acontece na implantação para cada cliente.</p></div>
+  <div class="wlg">
+    <div class="ctrl">
+      <div><label>Paletas prontas</label><div class="sw" id="sw"></div></div>
+      <div><label for="nm">Nome da sua marca</label><input type="text" id="nm" value="Thotia" maxlength="28" autocomplete="off"></div>
+      <div><label for="cl">Cor principal</label><div class="row"><input type="color" id="cl" value="#2f5bff"><span class="tag" id="hex">#2f5bff</span></div></div>
+      <ul class="chk"><li>Logo, cores, nome e domínio próprios</li><li>Multiempresa e multiunidade com dados isolados</li><li>Menu por perfil: cidadão, profissional, gestor e superusuário</li><li>Documentos e impressões com o cabeçalho do órgão</li><li>PWA instalável com o ícone da sua marca</li><li>Loja virtual e vitrine dos comércios com a mesma identidade</li></ul>
+    </div>
+    <div class="pvw">
+      <div class="tabs tabs2" role="tablist" aria-label="Prévia da marca">
+        <button type="button" role="tab" data-pv="sau" aria-selected="true">Saúde</button>
+        <button type="button" role="tab" data-pv="erp" aria-selected="false">ERP e CRM do comércio</button>
+      </div>
+      <div class="prev" data-p="erp" hidden>
+        <div class="dev">
+          <div class="top"><span class="logo" data-mono>TC</span><div><b data-name data-suf="Comércio">Thotia Comércio</b><small>Programa Comércio Local da Prefeitura · Mercado Bom Preço</small></div></div>
+          <div class="bd">
+            <div class="tile">Vendas hoje no PDV <b>R$ 48.390</b></div>
+            <div class="tile">NFC-e emitidas hoje <b>553</b></div>
+            <div class="tile">Leads novos no funil de vendas <b>34</b></div>
+            <div class="tile">Campanha de fim de ano no WhatsApp <span class="tag">81% lidas</span></div>
+            <div class="tile">Alvará e licença sanitária <span class="tag ok">Regular até 03/2027</span></div>
+          </div>
+        </div>
+        <div class="phone">
+          <div class="dev" style="border:0;border-radius:0;box-shadow:none">
+            <div class="top"><span class="logo" data-mono>TC</span><div><b data-name data-suf="Comércio" style="font-size:15px">Thotia Comércio</b><small>Olá, Maria</small></div></div>
+            <div class="bd">
+              <div class="tile">Seu cashback <b>R$ 23,40</b></div>
+              <div class="tile">Pedido nº 1842 <span class="tag">A caminho</span></div>
+              <div class="tile">Cupom da semana <b>10% off</b></div>
+              <div class="big">Comprar nas lojas da cidade</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="prev" data-p="sau">
+        <div class="dev">
+          <div class="top"><span class="logo" data-mono>TS</span><div><b data-name data-suf="Saúde">Thotia Saúde</b><small>Secretaria Municipal de Saúde · Unidade Centro</small></div></div>
+          <div class="bd">
+            <div class="tile">Recepção: pacientes aguardando <b>24</b></div>
+            <div class="tile">Prescrições assinadas ICP-Brasil hoje <b>312</b></div>
+            <div class="tile">Doses aplicadas na campanha <b>4.906</b></div>
+            <div class="tile">Lotes BPA prontos para envio <span class="tag">3 conferidos</span></div>
+            <div class="tile">Leitos ocupados na Ala B <b>82%</b></div>
+          </div>
+        </div>
+        <div class="phone">
+          <div class="dev" style="border:0;border-radius:0;box-shadow:none">
+            <div class="top"><span class="logo" data-mono>TS</span><div><b data-name data-suf="Saúde" style="font-size:15px">Thotia Saúde</b><small>Olá, Maria</small></div></div>
+            <div class="bd">
+              <div class="tile">Próxima consulta <span class="tag">12/12 · 9h30</span></div>
+              <div class="tile">Vacinas <b>em dia</b></div>
+              <div class="tile">Fila de espera <b>3º</b></div>
+              <div class="big">Agendar consulta</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="gestao"><div class="wrap">
+  <div class="head"><h2>Gestão completa: 10.008 requisitos especificados, item a item.</h2>
+  <p class="lead">É o nível de detalhe do Termo de Referência, agora com 1.471 requisitos de ERP e CRM para o comércio local. A área profissional da saúde concentra a maior parte do escopo, seguida pelo ERP e CRM. Clique numa área para filtrar os módulos, ou busque pelo nome.</p></div>
+  <div class="gg">
+    <div class="card">
+      <div class="donut"><svg viewBox="0 0 200 200" id="donut"></svg><div class="c"><strong id="dv">10.008</strong><span id="dl">requisitos no total</span></div></div>
+      <div class="blk" id="blk"></div>
+    </div>
+    <div class="card">
+      <div class="tools"><input type="search" id="q" placeholder="Buscar módulo: farmácia, UTI, vacinação..." aria-label="Buscar módulo"><span id="cnt"></span></div>
+      <div class="bars" id="bars"></div>
+    </div>
+  </div>
+  <div class="card types">
+    <h3 style="margin-bottom:6px">Do que são feitos os requisitos</h3>
+    <p class="lead" style="margin-bottom:18px;font-size:15.5px">Cada tela é especificada até o campo e o botão, o que torna a prova de conceito objetiva: a comissão marca SIM ou NÃO item a item.</p>
+    <div class="stk" id="stk"></div><div class="tl" id="tl"></div>
+  </div>
+</div></section>
+
+<section class="band" id="jornada" style="background:var(--bg2)"><div class="wrap">
+  <div class="head"><h2>Um prontuário único acompanha o paciente do início ao fim.</h2>
+  <p class="lead">Cada setor vê o mesmo registro em tempo real, com filas e painéis atualizados por WebSocket entre as estações de trabalho.</p></div>
+  <div class="jr" id="jr"><span class="tok" aria-hidden="true"></span></div>
+</div></section>
+
+<section class="band" id="integracoes"><div class="wrap">
+  <div class="head"><h2>Conectado ao ecossistema do SUS e pronto para auditoria.</h2>
+  <p class="lead">Integrações, conformidade e tecnologia descritas no Termo de Referência, prontas para demonstração.</p></div>
+  <div class="ig" id="ig"></div>
+</div></section>
+
+<section class="band" id="demonstracao" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2>Pronto para demonstrar, do jeito que o seu edital pedir.</h2>
+  <p class="lead">Cada processo tem o próprio roteiro de avaliação. Preparamos a demonstração a partir do termo de referência de cada cliente, com a plataforma funcionando ao vivo.</p></div>
+  <div class="dm">
+    <div class="card dmc"><div class="ph" style="--c:var(--b)"><svg viewBox="0 0 24 24"><path d="M9 4h6M9 4a2 2 0 0 0-2 2v0h10v0a2 2 0 0 0-2-2M7 6H5v15h14V6h-2M9 12l2 2 4-4M9 17h6"/></svg><h3>Roteiro sob medida</h3></div>
+      <p>Montamos a apresentação seguindo os itens do seu termo de referência, na ordem e no formato que a comissão definir.</p></div>
+    <div class="card dmc"><div class="ph" style="--c:#12b886"><svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18z"/></svg><h3>Ambiente pronto na nuvem</h3></div>
+      <p>Acesso 100% web, com a sua marca e dados de exemplo da sua cidade, sem instalação em nenhum equipamento.</p></div>
+    <div class="card dmc"><div class="ph" style="--c:#f59e0b"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><h3>Rastreabilidade item a item</h3></div>
+      <p>Cada requisito aparece ligado à tela, ao campo ou ao botão que o atende, facilitando a conferência pela equipe técnica.</p></div>
+    <div class="card chk2" aria-label="Exemplo de checklist de demonstração">
+      <h3>Checklist da demonstração</h3>
+      <ul id="ck"><li>Emitir alvará de funcionamento</li><li>Classificar risco na triagem</li><li>Gerar BPA do faturamento SUS</li><li>Abrir caixa e vender no PDV</li><li>Emitir NFC-e com QR Code Pix</li><li>Mover negócio no funil do CRM</li></ul>
+      <p class="note" style="text-align:left;padding-top:10px">Exemplo ilustrativo.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="contato" style="padding-top:0"><div class="wrap">
+  <div class="cta">
+    <h2>Leve a gestão completa para a sua cidade, com a sua identidade.</h2>
+    <p>Agende uma demonstração da gestão pública e da saúde, com ERP e CRM para o comércio, e receba o Termo de Referência completo para o seu processo de contratação.</p>
+    <div class="ctas"><a class="btn pri" href="https://thotiacorp.com.br">Agendar demonstração</a><a class="btn sec" href="#gestao">Explorar os módulos</a></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span class="brand" style="margin:0"><span class="logo" data-mono>TH</span><span data-name data-suf="">Thotia</span></span>
+  <span>Plataforma white label de gestão pública e da saúde, com ERP e CRM para o comércio · thotiacorp.com.br</span>
+  <span>Números extraídos do Anexo I do Termo de Referência.</span>
+</div></footer>
+
+<script>
+{
+const D=[["Requisitos mínimos obrigatórios",30,"g"],["Requisitos gerais e não funcionais",36,"g"],["Segurança, acesso e LGPD",20,"g"],["Perfis de acesso",9,"g"],["Integrações",22,"g"],["Requisitos mínimos de ERP e CRM",20,"g"],["Acesso ao sistema (login)",17,"pub"],["Cadastro público de usuário",24,"pub"],["Confirmação de e-mail",9,"pub"],["Recuperação de senha",7,"pub"],["Validação pública de documentos",14,"pub"],["Retorno de autorização VIDaaS",3,"pub"],["Portal público de denúncias (vigilância sanitária)",48,"pub"],["Totem de autoatendimento",4,"pub"],["Painel público de chamadas (TV)",4,"pub"],["Central de treinamento",3,"pub"],["Páginas institucionais",14,"pub"],["Vitrine pública de serviços",51,"pub"],["Vitrine pública de produtos",22,"pub"],["Carrinho e pagamentos",46,"pub"],["Parcerias e projetos",56,"pub"],["Artigos",7,"pub"],["Busca",9,"pub"],["Início",2,"cid"],["Cadastro",48,"cid"],["Família",35,"cid"],["Consultas",56,"cid"],["Exames",16,"cid"],["Fila de espera",8,"cid"],["Meu prontuário",22,"cid"],["Cartão de vacinação",13,"cid"],["Atestados",1,"cid"],["Medicações",11,"cid"],["Estoque de medicamentos",41,"cid"],["Transporte sanitário",33,"cid"],["Documentos",14,"cid"],["Notificações e convites",22,"cid"],["Preferências e segurança",41,"cid"],["Privacidade (LGPD)",5,"cid"],["Comunidade",12,"cid"],["Emergências e SOS",3,"cid"],["Início profissional",2,"pro"],["Recepção e agenda da unidade",388,"pro"],["Recepção – Impressões da triagem",15,"pro"],["Agenda profissional e painel de senhas",111,"pro"],["Centro de triagem",223,"pro"],["Consultório (atendimento médico/ambulatorial)",292,"pro"],["Consultas do profissional",21,"pro"],["Prontuário eletrônico do paciente",62,"pro"],["Prescrições e receituário",165,"pro"],["Atestados",1,"pro"],["Encaminhamentos",44,"pro"],["Exames e laboratório",50,"pro"],["Central de imagens (radiologia)",146,"pro"],["Farmácia",306,"pro"],["Estoque e dispensação",165,"pro"],["Cadastro de produtos e medicamentos",211,"pro"],["Vacinação",208,"pro"],["Internação e leitos",453,"pro"],["Unidade de terapia intensiva (UTI)",85,"pro"],["Centro de emergências",206,"pro"],["Centro de observação",168,"pro"],["Centro cirúrgico",78,"pro"],["Central de material e esterilização (CME)",36,"pro"],["Central de higienização",12,"pro"],["Sala de curativos e suturas",31,"pro"],["Atendimento fisioterapêutico",120,"pro"],["Acompanhamento de programas e linhas de cuidado",346,"pro"],["Plano de cuidado",63,"pro"],["Questionários de acompanhamento",131,"pro"],["Teleconsulta",20,"pro"],["Pesquisa de satisfação",52,"pro"],["Segurança do paciente",69,"pro"],["Advertências técnicas e dossiês",48,"pro"],["Vigilância epidemiológica",137,"pro"],["Licenciamento sanitário",154,"pro"],["Controle de frota e transporte sanitário",169,"pro"],["Casa de apoio",43,"pro"],["Equipamentos",101,"pro"],["Faturamento SUS",289,"pro"],["Programação pactuada integrada (PPI)",72,"pro"],["Dashboards e indicadores",171,"pro"],["Alertas entre profissionais",27,"pro"],["E-mail institucional",49,"pro"],["Assinatura de PDF",10,"pro"],["Cadastro de profissionais",140,"pro"],["Permissões dos profissionais",3,"pro"],["Auditoria geral (unidade)",24,"pro"],["Inteligência artificial",112,"pro"],["Classificação de imagens",18,"pro"],["Serviços e orçamentos",245,"pro"],["Vendas e pagamentos",83,"pro"],["E-commerce",10,"pro"],["Painel de emergências",4,"pro"],["Prontuário – Seções clínicas compartilhadas",138,"pep"],["Prontuário – Componentes clínicos",293,"pep"],["Componentes clínicos gerais",87,"pep"],["Componentes de medicação",15,"pep"],["Componentes de leitos",17,"pep"],["Cadastro domiciliar e individual",49,"pep"],["Cadastro de pacientes, clientes e vínculos",120,"pep"],["Notificações e convites (compartilhado)",12,"pep"],["Assinatura digital ICP-Brasil",23,"pep"],["Menus, cabeçalho e navegação",94,"pep"],["Escalas e tabelas clínicas de apoio",133,"pep"],["Modo off-line",18,"pep"],["Privacidade e cookies",8,"pep"],["Rodapé e informações institucionais",18,"pep"],["Termos de uso",4,"pep"],["Visualizador de PDF",4,"pep"],["Cadastro da empresa / unidade de saúde",362,"adm"],["Gestão de empresas e membros",52,"adm"],["Administração – Início",4,"adm"],["Administração – Superusuário",40,"adm"],["Administração – Auditoria geral por pessoa",14,"adm"],["Suporte – Atendente",5,"adm"],["Cadastro da empresa comercial e filiais",79,"erp"],["Cadastro de clientes (pessoa física e jurídica)",83,"erp"],["Cadastro de fornecedores",45,"erp"],["Cadastro de produtos, serviços e preços",93,"erp"],["Compras, cotações e recebimento de mercadorias",74,"erp"],["Estoque, depósitos e inventário",69,"erp"],["Frente de caixa (PDV)",79,"erp"],["Pedidos de venda e orçamentos",71,"erp"],["Documentos fiscais eletrônicos (NF-e, NFC-e e NFS-e)",76,"erp"],["Financeiro: contas a pagar e a receber",76,"erp"],["Financeiro: fluxo de caixa, bancos e conciliação",55,"erp"],["Vendedores, metas e comissões",42,"erp"],["Loja virtual, vitrine e marketplaces",61,"erp"],["Entregas e logística",41,"erp"],["Relatórios e painéis do ERP",47,"erp"],["CRM: captação e gestão de leads",63,"erp"],["CRM: funil de vendas e oportunidades",58,"erp"],["CRM: visão 360° do cliente e histórico",41,"erp"],["CRM: atividades, tarefas e agenda comercial",40,"erp"],["CRM: comunicação e campanhas",60,"erp"],["CRM: fidelidade e cashback",38,"erp"],["CRM: pós-venda, atendimento e satisfação",51,"erp"],["CRM: painéis e relatórios",34,"erp"],["Integração com a prefeitura – comércio local",37,"erp"],["Perfis, permissões e auditoria do ERP e CRM",38,"erp"]];
+const B={pub:['Área pública e acesso','#2f5bff'],cid:['Portal do cidadão','#12b886'],pro:['Área profissional','#ff5a5f'],pep:['Prontuário e recursos comuns','#0ea5e9'],adm:['Empresas e administração','#8b5cf6'],erp:['ERP e CRM para o comércio','#f59e0b'],g:['Requisitos gerais e integrações','#64748b']};
+const fmt=n=>n.toLocaleString('pt-BR');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root=document.documentElement;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const TOTAL=D.reduce((a,d)=>a+d[1],0);
+const blockColor=k=>k==='pub'?'var(--b)':k==='pro'?'var(--b2)':B[k][1];
+
+/* white label */
+const P=[['Thotia','#2f5bff','#ff5a5f'],['Viva','#0e9f6e','#f59e0b'],['Conecta','#e11d48','#0ea5e9'],['Bem-Estar','#0f766e','#f97316'],['Vita','#1d4ed8','#22c55e'],['Atende','#111827','#f43f5e']];
+const mono=n=>{const w=n.trim().split(/\s+/).filter(Boolean);return (w.length>1?w[0][0]+w[w.length-1][0]:(w[0]||'S').slice(0,2)).toUpperCase()};
+const slug=n=>n.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'')||'suaplataforma';
+function setName(n){n=n.trim()||'Sua Marca';$$('[data-name]').forEach(e=>{const full=(n+' '+(e.dataset.suf||'')).trim();e.textContent=full;const lg=e.closest('.brand,.top')?.querySelector('[data-mono]');if(lg)lg.textContent=mono(full)});brandSlug=slug(n);setUrl()}
+function setColor(c,c2){root.style.setProperty('--b',c);if(c2)root.style.setProperty('--b2',c2);$('#cl').value=c;$('#hex').textContent=c;drawDonut();drawSparks()}
+$('#sw').innerHTML=P.map((p,i)=>`<button type="button" aria-label="Paleta ${esc(p[0])}" aria-pressed="${i===0}" data-i="${i}" style="background:linear-gradient(135deg,${p[1]} 50%,${p[2]} 50%)"></button>`).join('');
+$('#sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=P[b.dataset.i];$$('#sw button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#nm').value=p[0];setName(p[0]);setColor(p[1],p[2])});
+$('#nm').addEventListener('input',e=>setName(e.target.value));
+$$('[data-pv]').forEach(b=>b.addEventListener('click',()=>{$$('[data-pv]').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.prev').forEach(p=>p.hidden=p.dataset.p!==b.dataset.pv)}));
+
+$('#cl').addEventListener('input',e=>{$$('#sw button').forEach(x=>x.setAttribute('aria-pressed','false'));setColor(e.target.value)});
+
+/* hero mockup: carrossel ERP, CRM, gestão pública, saúde */
+const app=$('#app'),slides=$('#slides'),SH=$$('#slides .shell'),HOST=['gestao.%s.gov.br/painel','saude.%s.gov.br/painel','erp.%s.com.br/vendas','crm.%s.com.br/funil'];
+let cur=0,brandSlug='thotiacorp';
+function setUrl(){$('[data-url]').textContent=HOST[cur].replace('%s',brandSlug)}
+function go(i,smooth=true){cur=(i+SH.length)%SH.length;slides.scrollTo({left:SH[cur].offsetLeft,behavior:smooth&&!RM?'smooth':'auto'});mark()}
+function fit(){slides.style.height=SH[cur].offsetHeight+'px'}
+function mark(){fit();$$('.tabs button').forEach((b,j)=>b.setAttribute('aria-selected',j===cur));$$('#dots i').forEach((d,j)=>d.classList.toggle('on',j===cur));setUrl();drawSparks()}
+let st;slides.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(slides.scrollLeft/slides.clientWidth);if(i!==cur){cur=i;mark()}},80)});
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{go(+b.dataset.go);hold()}));
+$('#prv').addEventListener('click',()=>{go(cur-1);hold()});$('#nxt').addEventListener('click',()=>{go(cur+1);hold()});
+document.addEventListener('keydown',e=>{if(!app.matches(':hover'))return;if(e.key==='ArrowRight'){go(cur+1);hold()}if(e.key==='ArrowLeft'){go(cur-1);hold()}});
+let pausedUntil=0;const hold=()=>pausedUntil=Date.now()+15000;
+if(!RM)setInterval(()=>{if(Date.now()<pausedUntil||app.matches(':hover'))return;go(cur+1)},7000);
+/* linhas */
+const series={erp:Array.from({length:24},(_,i)=>60+28*Math.sin((i-6)/3.5)+Math.random()*8),sau:Array.from({length:24},(_,i)=>55+25*Math.sin(i/3.2)+Math.random()*10)};
+function drawSpark(svg){const pts=series[svg.dataset.k],W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const mx=Math.max(...pts)*1.15,mn=Math.min(...pts)*.7,st=W/(pts.length-1);const xy=pts.map((v,i)=>[i*st,H-((v-mn)/(mx-mn))*(H-14)]);const d='M'+xy.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');const last=xy[xy.length-1],id='gf'+svg.dataset.k;
+svg.innerHTML=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--b)" stop-opacity=".35"/><stop offset="1" stop-color="var(--b)" stop-opacity="0"/></linearGradient></defs>${[.25,.5,.75].map(f=>`<line x1="0" x2="${W}" y1="${H*f}" y2="${H*f}" stroke="var(--line)" stroke-dasharray="3 5"/>`).join('')}<path d="${d} L${W} ${H} L0 ${H}Z" fill="url(#${id})"/><path d="${d}" fill="none" stroke="var(--b)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${last[0]}" cy="${last[1]}" r="5" fill="var(--b)"/><circle cx="${last[0]}" cy="${last[1]}" r="11" fill="var(--b)" opacity=".2"><animate attributeName="r" values="6;14;6" dur="2s" repeatCount="indefinite"/></circle>`}
+const drawSparks=()=>$$('.sp').forEach(drawSpark);
+const roS=new ResizeObserver(()=>{drawSparks();fit()});roS.observe(slides);SH.forEach(s=>roS.observe(s));
+const stepSeries=k=>{const p=series[k],last=p[p.length-1],base=k==='erp'?60:55;p.push(Math.max(15,last+(base-last)*.25+(Math.random()-.5)*16));p.shift()};
+const hm=()=>{const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')};
+/* ERP */
+const PR=[['Café torrado 500 g','Pix',18.9],['Kit material escolar','Cartão',129.9],['Dipirona 500 mg','Pix',7.5],['Camiseta básica M','Crédito 3x',59.9],['Ração 10 kg','Débito',149],['Pão francês 1 kg','Dinheiro',16.8],['Fone Bluetooth','Pix',89.9],['Corte de cabelo','Pix',45]];
+let si=0;const sales=[];
+function pushSale(){const p=PR[si++%PR.length];sales.unshift([p[0],p[1],p[2]*(1+Math.floor(Math.random()*2))]);sales.length=Math.min(sales.length,4);$('#sales').innerHTML=sales.map(s=>`<div><i style="background:${s[1]==='Pix'?'#12b886':'var(--b)'}" title="${s[1]}"></i><b>${esc(s[0])}</b><time>R$ ${s[2].toFixed(2).replace('.',',')}</time></div>`).join('')}
+for(let i=0;i<4;i++)pushSale();
+const TOP=[['Café torrado',92],['Dipirona',74],['Pão francês',66],['Ração 10 kg',41]];
+const drawTops=()=>{$('#tops').innerHTML=TOP.map(t=>`<div class="tp"><span>${t[0]}</span><b>${t[1]}</b><i style="width:${t[1]}%"></i></div>`).join('')};drawTops();
+let ev=48390,nf=553;
+/* CRM */
+const ST=['Novo lead','Contato','Proposta','Fechado'];
+let deals=[['Mercado Bom Preço','R$ 4,2 mil',0],['Ótica Visão','R$ 1,8 mil',0],['Farmácia Central','R$ 9,5 mil',1],['Pet Shop Amigo','R$ 2,1 mil',1],['Padaria Trigo','R$ 3,0 mil',2],['Loja Estilo','R$ 6,4 mil',2],['Auto Peças Sul','R$ 12 mil',3]];
+let moving=-1;
+function drawKb(){$('#kb').innerHTML=ST.map((s,c)=>`<div class="col"><h5>${s}<span>${deals.filter(d=>d[2]===c).length}</span></h5>${deals.map((d,i)=>d[2]===c?`<div class="dl${i===moving?' mv':''}${c===3?' won':''}"><b>${esc(d[0])}</b><small>${d[1]}</small></div>`:'').join('')}</div>`).join('')}
+drawKb();
+function stepKb(){const open=deals.map((d,i)=>[d,i]).filter(([d])=>d[2]<3);if(!open.length){deals.forEach(d=>d[2]=Math.floor(Math.random()*3));}else{const [d,i]=open[Math.floor(Math.random()*open.length)];d[2]++;moving=i;}const won=deals.filter(d=>d[2]===3);if(won.length>2)won[0][2]=0;drawKb()}
+const ACT=[['#2f5bff','Ligar para Ótica Visão'],['#12b886','Visita: Mercado Bom Preço'],['#f59e0b','Enviar proposta à Loja Estilo'],['#8b5cf6','Pós-venda: Auto Peças Sul']];
+$('#acts').innerHTML=ACT.map((a,i)=>`<div><i style="background:${a[0]}"></i><b>${a[1]}</b><time>${['09:30','11:00','14:15','16:40'][i]}</time></div>`).join('');
+let cl=2140;
+/* Gestão pública */
+const CM=[38,42,35,51,47,58,62,55,67,71,64,79];
+$('#cols').innerHTML=CM.map((v,i)=>`<div><i style="height:${v/80*100}%"></i><span>${'JFMAMJJASOND'[i]}</span></div>`).join('');
+const LIC=[['Restaurante Sabor','Vistoria'],['Farmácia Popular','Documentos'],['Açougue Bom Corte','Aprovado'],['Salão Bela','Vistoria'],['Mercearia Dois Irmãos','Aprovado'],['Clínica Sorriso','Documentos']];
+const LC={Vistoria:'#f59e0b',Documentos:'var(--b)',Aprovado:'#12b886'};
+let li=0;const lic=[];
+function pushLic(){const l=LIC[li++%LIC.length];lic.unshift(l);lic.length=Math.min(lic.length,4);$('#lic').innerHTML=lic.map(l=>`<div><i style="background:${LC[l[1]]}"></i><b>${esc(l[0])}</b><time>${l[1]}</time></div>`).join('')}
+for(let i=0;i<4;i++)pushLic();
+const BA=['Centro','Jardim','Vila Nova','Industrial','São José','Bela Vista','Alvorada','Boa Esperança'];
+const heat=$('#heat');heat.innerHTML=BA.map(b=>`<span><i></i>${b}</span>`).join('');
+const paintHeat=()=>$$('#heat i').forEach(i=>i.style.opacity=(.12+Math.random()*.45).toFixed(2));paintHeat();
+let al=1208;
+/* Saúde */
+const MC=[['#e03131','Emergência'],['#f76707','Muito urgente'],['#fcc419','Urgente'],['#2f9e44','Pouco urgente'],['#1c7ed6','Não urgente']];
+const NM=['Ana P. Souza','João M. Lima','Rita C. Alves','Pedro H. Costa','Lúcia F. Rocha','Carlos E. Dias','Bruna S. Melo','Marcos V. Reis','Helena T. Nunes','Diego A. Pires'];
+let qi=0;const queue=[];
+function pushQ(){const m=MC[[0,1,1,2,2,2,3,3,3,4][Math.floor(Math.random()*10)]];queue.unshift([m,NM[qi++%NM.length],hm()]);queue.length=Math.min(queue.length,4);$('#queue').innerHTML=queue.map(q=>`<div><i style="background:${q[0][0]}" title="${q[0][1]}"></i><b>${esc(q[1])}</b><time>${q[2]}</time></div>`).join('')}
+for(let i=0;i<4;i++)pushQ();
+const beds=$('#beds');beds.innerHTML=Array.from({length:30},()=>{const r=Math.random();return `<i class="${r<.7?'o':r<.8?'h':r<.86?'x':''}"></i>`}).join('');
+let k1=1284;
+if(!RM)setInterval(()=>{
+  stepSeries('erp');stepSeries('sau');drawSparks();
+  pushSale();$('#e1').textContent='R$ '+fmt(ev+=Math.floor(40+Math.random()*180));$('#e3').textContent=fmt(nf+=1+Math.floor(Math.random()*3));TOP.forEach(t=>t[1]=Math.min(100,t[1]+Math.floor(Math.random()*3)));TOP.sort((a,b)=>b[1]-a[1]);drawTops();
+  stepKb();$('#c1').textContent=fmt(cl+=Math.floor(Math.random()*3));
+  pushLic();paintHeat();$('#g2').textContent=fmt(al+=Math.random()<.4?1:0);
+  pushQ();const b=beds.children[Math.floor(Math.random()*30)];const r=Math.random();b.className=r<.7?'o':r<.8?'h':r<.86?'x':'';$('#k3').textContent=Math.round(beds.querySelectorAll('.o,.x').length/30*100)+'%';$('#k1').textContent=fmt(k1+=Math.floor(Math.random()*4));$('#k2').textContent=30+Math.floor(Math.random()*12);
+},2400);
+const stage=$('.stage');
+stage.addEventListener('mousemove',e=>{if(RM)return;const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;app.style.transform=`rotateX(${-y*4}deg) rotateY(${x*5}deg)`});
+stage.addEventListener('mouseleave',()=>app.style.transform='');
+
+/* marquee */
+const mods=D.filter(d=>d[2]!=='g').slice().sort((a,b)=>b[1]-a[1]);
+const mq=mods.slice(0,30).map(d=>`<span>${esc(d[0])}<b>${fmt(d[1])}</b></span>`).join('');
+$('#marq').innerHTML=mq+mq;
+
+/* donut + blocks */
+const KS=['adm','pub','pro','pep','cid','erp','g'];
+const tot=Object.fromEntries(KS.map(k=>[k,D.filter(d=>d[2]===k).reduce((a,d)=>a+d[1],0)]));
+const cnt=Object.fromEntries(KS.map(k=>[k,D.filter(d=>d[2]===k).length]));
+let sel=null;
+function drawDonut(){const R=78,C=2*Math.PI*R;let off=0;$('#donut').innerHTML=KS.map(k=>{const f=tot[k]/TOTAL,len=f*C,gap=Math.min(3,len*.3);const s=`<circle cx="100" cy="100" r="${R}" fill="none" stroke="${blockColor(k)}" stroke-width="${sel===k?30:22}" stroke-dasharray="${Math.max(len-gap,0.5)} ${C}" stroke-dashoffset="${-off}" opacity="${sel&&sel!==k?.3:1}" data-k="${k}"><title>${B[k][0]}: ${fmt(tot[k])}</title></circle>`;off+=len;return s}).join('')}
+$('#blk').innerHTML=KS.map(k=>`<button type="button" data-k="${k}" aria-pressed="false"><i style="background:${blockColor(k)}"></i><span>${B[k][0]} <small style="width:auto;margin-left:4px">${k==='g'?'':cnt[k]+' módulos'}</small></span><b>${fmt(tot[k])}</b><small>${(tot[k]/TOTAL*100).toFixed(1).replace('.',',')}%</small></button>`).join('');
+function pick(k){sel=sel===k?null:k;$$('#blk button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===sel));$('#dv').textContent=fmt(sel?tot[sel]:TOTAL);$('#dl').textContent=sel?B[sel][0]:'requisitos no total';drawDonut();drawBars()}
+$('#blk').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k)});
+$('#donut').addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)pick(k)});
+drawDonut();
+
+/* bars */
+let shown=false;
+function drawBars(){const q=$('#q').value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const L=D.filter(d=>(!sel||d[2]===sel)&&(!q||d[0].toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(q))).sort((a,b)=>b[1]-a[1]);
+const mx=Math.max(...D.map(d=>d[1]));
+const LM=L.filter(d=>d[2]!=='g').length;$('#cnt').textContent=LM+(LM===1?' módulo':' módulos')+' · '+fmt(L.reduce((a,d)=>a+d[1],0))+' itens';
+$('#bars').innerHTML=L.length?L.map(d=>`<div class="br"><div class="l" title="${esc(B[d[2]][0])}"><i style="background:${blockColor(d[2])}" data-w="${(d[1]/mx*100).toFixed(1)}"></i><span>${esc(d[0])}</span></div><b>${fmt(d[1])}</b></div>`).join(''):'<p class="empty">Nenhum módulo com esse nome. Tente "leitos" ou "SUS".</p>';
+if(shown)requestAnimationFrame(()=>$$('#bars i').forEach(i=>i.style.width=i.dataset.w+'%'))}
+$('#q').addEventListener('input',drawBars);
+drawBars();
+
+/* types */
+const T=[['Campos, filtros e opções',4537,'var(--b)'],['Botões e ações',1463,'var(--b2)'],['Telas, seções e janelas',972,'#ffb020'],['Colunas de listagens',839,'#12b886'],['Funcionalidades',266,'#8b5cf6'],['Situações e etiquetas',233,'#0ea5e9'],['Indicadores e totalizadores',114,'#64748b']];
+const TT=T.reduce((a,t)=>a+t[1],0);
+$('#stk').innerHTML=T.map(t=>`<div style="background:${t[2]}" data-w="${(t[1]/TT*100).toFixed(2)}" title="${t[0]}">${t[1]/TT>.08?Math.round(t[1]/TT*100)+'%':''}</div>`).join('');
+$('#tl').innerHTML=T.map(t=>`<span><i style="background:${t[2]}"></i>${t[0]}<b>${Math.round(t[1]/TT*100)||'<1'}%</b></span>`).join('');
+
+/* journey */
+const ic={rec:'<path d="M4 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M19 8v6M16 11h6"/>',tri:'<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/><path d="M8 12h2l1-2 2 4 1-2h2"/>',con:'<path d="M6 3v6a6 6 0 0 0 12 0V3"/><circle cx="18" cy="16" r="3"/><path d="M12 15v2a4 4 0 0 0 4 4"/>',far:'<rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/>',int:'<path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/>',fat:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>'};
+const J=[['rec','Recepção','Busca por CPF, CNS ou nome da mãe e cadastro emergencial'],['tri','Triagem','Manchester com sinais vitais e escalas clínicas'],['con','Consultório','SOAP, CID-10/CIAP, exames e prescrição assinada'],['far','Farmácia','Dispensação por lote e validade, integração SIGAF'],['int','Internação','Mapa de leitos, UTI, centro cirúrgico e alta'],['fat','Faturamento','BPA, mapa de produção e metas SUS']];
+$('#jr').insertAdjacentHTML('beforeend',J.map(j=>`<div class="st"><div class="n"><svg viewBox="0 0 24 24">${ic[j[0]]}</svg></div><b>${j[1]}</b>${j[0]==='tri'?'<div class="mch">'+MC.map(m=>`<i style="background:${m[0]}"></i>`).join('')+'</div>':''}<p>${j[2]}</p></div>`).join(''));
+
+/* integrations */
+const I=[['RNDS e CADSUS','Envio à Rede Nacional de Dados em Saúde e validação de cidadãos pelo CNS.'],['Faturamento SUS','BPA individualizado e consolidado, SIGTAP, mapa de produção e PPI.'],['SIGAF','Fila de envio da assistência farmacêutica com reprocessamento de falhas.'],['SINAN e vigilância','Notificações individuais, sinalização por CID e visitas georreferenciadas.'],['ICP-Brasil','Assinatura A1, certificado do Windows e VIDaaS, com validação por QR Code.'],['LGPD','Consentimento, portal do titular, trilha de auditoria por pessoa e 2FA.'],['PWA e off-line','Instalável, com registro off-line e sincronização automática.'],['Tempo real','WebSocket para filas, painéis de senha, TV e totem de autoatendimento.'],['Inteligência artificial','112 requisitos de IA, mais classificação de imagens clínicas.']];
+$('#ig').innerHTML=I.map(i=>`<div><b>${i[0]}</b><p>${i[1]}</p></div>`).join('');
+
+/* checklist animado */
+{const L=$$('#ck li');let k=0;const tick=()=>{if(k>=L.length){L.forEach(l=>l.classList.remove('ok'));k=0}else{L[k++].classList.add('ok')}};if(RM)L.forEach(l=>l.classList.add('ok'));else{for(let n=0;n<3;n++)tick();setInterval(tick,1300)}}
+/* reveal animations (conteúdo sempre visível; só barras e números animam) */
+function countUp(el){const n=+el.dataset.count;if(RM){el.textContent=fmt(n);return}const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(n*e));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;io.unobserve(t);
+if(t.dataset.count)countUp(t);
+if(t.id==='bars'){shown=true;$$('#bars i').forEach(i=>i.style.width=i.dataset.w+'%')}
+if(t.id==='stk')$$('#stk div').forEach(d=>d.style.width=d.dataset.w+'%');
+if(t.classList.contains('v')){const C=2*Math.PI*52;t.style.strokeDasharray=(C*t.dataset.p/100)+' 400'}
+}),{threshold:.2});
+$$('[data-count]').forEach(e=>io.observe(e));io.observe($('#bars'));io.observe($('#stk'));$$('.ring .v').forEach(e=>io.observe(e));
+setTimeout(()=>{if(!shown){shown=true;$$('#bars i').forEach(i=>i.style.width=i.dataset.w+'%');$$('#stk div').forEach(d=>d.style.width=d.dataset.w+'%');$$('.ring .v').forEach(t=>t.style.strokeDasharray=(2*Math.PI*52*t.dataset.p/100)+' 400')}},4000);
+}
+</script>
+</body>
+</html>
